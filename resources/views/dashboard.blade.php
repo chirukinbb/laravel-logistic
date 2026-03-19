@@ -39,10 +39,12 @@
                 </div>
                 <div class="card-body">
                     <h5>Welcome to your dashboard!</h5>
-                    <p>You have successfully logged in.</p>
-                    <div class="alert alert-info">
-                        <i class="bi bi-info-circle"></i> This is a protected page. Only authenticated users can see it.
-                    </div>
+                    <p>Upload waybill</p>
+                    <form class="input-group" enctype="multipart/form-data" method="post" action="{{route('waybill')}}">
+                        @csrf
+                        <input type="file" class="form-control" name="waybill" accept="application/pdf">
+                        <button class="btn btn-secondary" type="submit">Upload</button>
+                    </form>
                     <div class="mt-4">
                         <a href="/" class="btn btn-primary"><i class="bi bi-house"></i> Home</a>
                         <a href="/dashboard" class="btn btn-secondary"><i class="bi bi-arrow-repeat"></i> Refresh</a>
@@ -53,7 +55,28 @@
     </div>
 </div>
 
+
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
 </body>
+
+@if(session('success'))
+    <div class="position-fixed top-0 end-0 p-3" style="z-index: 9999">
+        <div id="successToast" class="toast align-items-center text-bg-success border-0">
+            <div class="d-flex">
+                <div class="toast-body">
+                    {{ session('success') }}
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+            </div>
+        </div>
+    </div>
+@endif
+
+<script>
+    const toast = new bootstrap.Toast(document.getElementById('successToast'));
+    toast.show();
+</script>
+
+
 </html>

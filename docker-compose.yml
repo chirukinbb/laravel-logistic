@@ -5,7 +5,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: laravel-election-dev
+    container_name: laravel-logistic-dev
     volumes:
       - ./:/var/www/html
       - vendor-data:/var/www/html/vendor
@@ -19,7 +19,7 @@ services:
       - DB_CONNECTION=mysql
       - DB_HOST=db
       - DB_PORT=3306
-      - DB_DATABASE=laravel_election
+      - DB_DATABASE=laravel_logistic
       - DB_USERNAME=laravel_user
       - DB_PASSWORD=secret
     networks:
@@ -30,10 +30,10 @@ services:
 
   db:
     image: mysql:8.0
-    container_name: laravel-election-db
+    container_name: laravel-logistic-db
     restart: unless-stopped
     environment:
-      MYSQL_DATABASE: laravel_election
+      MYSQL_DATABASE: laravel_logistic
       MYSQL_USER: laravel_user
       MYSQL_PASSWORD: secret
       MYSQL_ROOT_PASSWORD: root

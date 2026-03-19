@@ -18,5 +18,7 @@ Route::withoutMiddleware([\Illuminate\Foundation\Http\Middleware\VerifyCsrfToken
     ->post("/logout", [AuthController::class, "logout"])->name("logout");
 
 // Simple dashboard (protected)
-Route::get("/dashboard", [\App\Http\Controllers\DashboardController::class, 'index'])->middleware('auth')->name("dashboard");
-
+Route::middleware('auth')->group(function (){
+    Route::get("dashboard", [\App\Http\Controllers\DashboardController::class, 'index'])->name("dashboard");
+    Route::post('waybill',[\App\Http\Controllers\DashboardController::class,'store'])->name('waybill');
+});

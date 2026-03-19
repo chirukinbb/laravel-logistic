@@ -46,4 +46,9 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public function waybills(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(Waybill::class);
+    }
 }
