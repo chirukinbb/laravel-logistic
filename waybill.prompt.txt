@@ -1,0 +1,35 @@
+Extract data from this document and return ONLY valid JSON.
+
+Fill ALL fields with actual values extracted from this document.
+Do NOT return empty fields. If a value is missing, use null.
+
+Field descriptions:
+- number: document number, order number, reference number, or CMR number
+- date_1: loading date
+- date_2: unloading date (delivery date)
+- city: city of loading or main location mentioned in the document
+- country: country of loading (or main country in the document)
+- price: freight price, total amount, invoice amount (numeric only, no currency symbol)
+- currency: currency of the price
+- delay: payment term (days )
+
+Rules:
+- Extract values exactly as written in the document when possible
+- Normalize dates to format YYYY-MM-DD
+- Price must be a number
+- Currency must be a 3-letter code
+- Delay must be a number (days)
+
+Return strictly in this format:
+{
+"number": "...",
+"date_1": "...",
+"date_2": "...",
+"city": "...",
+"country": "...",
+"price": "...",
+"currency": "...",
+"delay": "..."
+}
+
+Do not add explanations, comments, or text outside JSON.

@@ -58,6 +58,8 @@
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+
+<script src="https://js.pusher.com/7.2.0/pusher.min.js"></script>
 </body>
 
 @if(session('success'))
@@ -76,6 +78,24 @@
 <script>
     const toast = new bootstrap.Toast(document.getElementById('successToast'));
     toast.show();
+</script>
+<script>
+    var pusher = new Pusher('{{env('REVERB_APP_ID')}}', {
+        wsHost: 'localhost',
+        wsPort: 8080,
+        wssPort: 8080,
+        disableStats: true,
+        forceTLS: false,
+        enabledTransports: ['ws', 'wss'] // <- added this param
+    })
+    var channel = pusher.subscribe('private-chanel.{{auth()->id()}}');
+
+    channel.bind('recognized', function(data) {
+        console.log('level-up')
+        var date = new Date()
+        console.log(date.getHours()+':'+date.getMinutes()+':'+date.getSeconds())
+        console.log(data)
+    });
 </script>
 
 
