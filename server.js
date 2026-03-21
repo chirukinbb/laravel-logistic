@@ -2,6 +2,7 @@ import fs from 'fs';
 import express from 'express';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import 'dotenv/config';
 
 // Для работы с __dirname в ES модулях
 const __filename = fileURLToPath(import.meta.url);

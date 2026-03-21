@@ -35,7 +35,6 @@ class Recognizer implements ShouldQueue
 
         $waybill = Waybill::findOrFail($this->id);
         $data = $this->recognize($waybill->path);
-        dump($data);
         $this->write($data);
         // сохраняем результат
         $waybill->update($data);
@@ -45,7 +44,8 @@ class Recognizer implements ShouldQueue
 
     private  function  recognize(string $path)
     {
-        $response = Http::get('http://localhost:3000/recognize/'.explode('.',$path)[0]);
+        $array = explode('/', explode('.', $path)[0]);
+        $response = Http::get('http://localhost:3000/recognize/'.end($array));
 
         return (array)json_decode($response->json()['result']);
     }
